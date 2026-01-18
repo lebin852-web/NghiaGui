@@ -1,0 +1,12 @@
+-- Nghĩa Gui - Dưới 560 ký tự
+P=game.Players.LocalPlayer C=P.Character H=C.Humanoid G=Instance.new S=UDim2 V3=Vector3.new
+M=G.new("ScreenGui",P.PlayerGui)M.Name="Nghĩa Gui"F=G.new("Frame",M)F.Size=S(0.15,0.2)F.Position=S(0.8,0)F.BackgroundTransparency=0.5
+N={"🚀 Bay Vèo Vèo","🦘 Nhảy Vô Hạn","👻 Đi Trên Không","⚡ Tia Chớp Vàng","💀 Bất tử"}V={}B={}
+for i=1,5 do B[i]=G.new("TextButton",F)B[i].Size=S(1,0.2)B[i].Position=S(0,0.2*(i-1))B[i].Text=N[i]B[i].BackgroundColor3=Color3.new(1,0,0)end
+B[1].MouseButton1Click:Connect(function()V[1]=not V[1]B[1].BackgroundColor3=V[1]and Color3.new(0,1,0)or Color3.new(1,0,0)H.WalkSpeed=V[1]and 100 or 16 end)
+B[2].MouseButton1Click:Connect(function()V[2]=not V[2]B[2].BackgroundColor3=V[2]and Color3.new(0,1,0)or Color3.new(1,0,0)end)
+B[3].MouseButton1Click:Connect(function()V[3]=not V[3]B[3].BackgroundColor3=V[3]and Color3.new(0,1,0)or Color3.new(1,0,0)end)
+B[4].MouseButton1Click:Connect(function()V[4]=not V[4]B[4].BackgroundColor3=V[4]and Color3.new(0,1,0)or Color3.new(1,0,0)H.WalkSpeed=V[4]and 50 or 16 end)
+B[5].MouseButton1Click:Connect(function()V[5]=not V[5]B[5].BackgroundColor3=V[5]and Color3.new(0,1,0)or Color3.new(1,0,0)end)
+T=G.new("TextButton",M)T.Size=S(0,0.05,0.05)T.Text="📜 Nghĩa Gui"T.MouseButton1Down:Connect(function()F.Visible=not F.Visible end)
+while wait()do if V[2]then H.Jump=true end if V[3]and C:FindFirstChild("HumanoidRootPart")then C.HumanoidRootPart.Velocity=V3(0,5,0)end if V[5]then H.Health=100 end end
